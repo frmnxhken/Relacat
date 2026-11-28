@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relacat — DBML Schema Studio for Android</title>
+  <meta name="description" content="Android app to design DBML schemas, view interactive ERDs, and generate SQLite, MySQL and PostgreSQL DDL." />
+  <meta name="keywords" content="Relacat, DBML editor, ERD, database design, schema design, Android, SQLite, MySQL, PostgreSQL" />
+  <meta name="author" content="frmnxhken" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#09090B" />
+  <link rel="canonical" href="https://relacat.vercel.app/" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Relacat" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://relacat.vercel.app/" />
+  <meta property="og:title" content="Relacat — DBML Schema Studio for Android" />
+  <meta property="og:description" content="Android app to design DBML schemas, view interactive ERDs, and generate SQLite, MySQL and PostgreSQL DDL." />
+  <meta property="og:image" content="https://i.ibb.co.com/ns5C4qyM/20261129-051856.jpg" />
+  <meta property="og:image:alt" content="Relacat — DBML Schema Studio for Android" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Relacat — DBML Schema Studio for Android" />
+  <meta name="twitter:description" content="Free offline Android app to design DBML schemas, view interactive ERDs, and generate SQLite, MySQL and PostgreSQL DDL." />
+  <meta name="twitter:image" content="https://i.ibb.co.com/ns5C4qyM/20261129-051856.jpg" />
+  <meta name="twitter:image:alt" content="Relacat — DBML Schema Studio for Android" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-white text-zinc-950 font-sans antialiased selection:bg-zinc-950 selection:text-white">
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-zinc-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-7 h-7 rounded-md bg-zinc-950 flex items-center justify-center shrink-0 overflow-hidden">
+          <img src="icon.png" alt="" />
+        </div>
+        <span class="font-bold text-sm sm:text-base tracking-tight text-zinc-950">Relacat</span>
+        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-zinc-100 text-zinc-600 border border-zinc-200">
+          v1.0.0 · Offline-First
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <a
+          href="https://github.com/frmnxhken/Relacat"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center justify-center h-8 px-3 rounded-md text-xs font-medium text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 transition-colors"
+        >
+          GitHub
+        </a>
+        <a
+          data-download href="https://github.com/frmnxhken/Relacat/releases/download/apk/Relacat_V1.0.0.apk"
+          class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-md bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download APK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+      <div class="lg:col-span-5 flex flex-col items-start">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-zinc-100 border border-zinc-200 text-[11px] font-mono font-semibold tracking-wider text-zinc-700 uppercase mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-zinc-950"></span>
+          <span>Android · DBML Schema Studio</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 leading-[1.15]">
+          Design DBML Schemas in Your Pocket.
+        </h1>
+
+        <p class="mt-3.5 text-sm sm:text-[15px] leading-relaxed text-zinc-600">
+          Mobile app database modeling with a syntax-highlighted DBML editor, interactive ERD and instant SQLite, MySQL &amp; PostgreSQL DDL generation.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+          <a
+            data-download href="https://github.com/frmnxhken/Relacat/releases/download/apk/Relacat_V1.0.0.apk"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-zinc-950 text-white text-xs sm:text-sm font-semibold hover:bg-zinc-800 transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Download Relacat APK V1.0.0 (1.7MB)</span>
+          </a>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-zinc-200 w-full flex flex-wrap justify-between items-center gap-x-2.5 gap-y-1 text-[11.5px] font-mono text-zinc-500">
+          <span>Lightweight</span>
+          <span class="text-zinc-300">·</span>
+          <span>Local Database</span>
+          <span class="text-zinc-300">·</span>
+          <span>No Ads</span>
+          <span class="text-zinc-300">·</span>
+          <span>Free</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div id="preview-shell" class="rounded-xl border border-zinc-200 bg-white overflow-hidden transition-colors">
+
+          <div id="preview-topbar" class="h-10 px-3.5 border-b border-zinc-200 bg-white flex items-center justify-between gap-2 transition-colors">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="preview-title" class="text-xs font-semibold text-zinc-950 truncate">ecommerce.dbml</span>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                id="btn-toggle-rel"
+                class="h-6 px-2 rounded text-[11px] font-mono font-medium border border-zinc-200 bg-zinc-100 text-zinc-800 hover:bg-zinc-200 transition-colors"
+                title="Toggle active relation highlight"
+              >
+                Highlight Ref
+              </button>
+              <button
+                type="button"
+                id="btn-toggle-theme"
+                class="h-6 px-2 rounded text-[11px] font-mono font-medium border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 transition-colors"
+                title="Switch Light / Dark preview"
+              >
+                Dark
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12">
+
+            <div id="preview-editor" class="sm:col-span-6 p-3.5 font-mono text-[11px] leading-[1.65] border-b sm:border-b-0 sm:border-r border-zinc-200 bg-white text-zinc-900 overflow-x-auto transition-colors">
+              <div class="flex gap-3">
+                <div id="preview-linenums" class="select-none text-right text-zinc-400 pr-2 border-r border-zinc-200">
+                  <div>1</div>
+                  <div>2</div>
+                  <div>3</div>
+                  <div>4</div>
+                  <div>5</div>
+                  <div>6</div>
+                  <div>7</div>
+                  <div>8</div>
+                  <div>9</div>
+                  <div>10</div>
+                  <div>11</div>
+                </div>
+                <pre class="m-0 whitespace-pre"><code><span class="dbml-kw font-semibold text-[#1D4ED8]">Table</span> users {
+  id <span class="text-zinc-500">int</span> <span class="dbml-kw text-[#1D4ED8]">[pk, increment]</span>
+  email <span class="text-zinc-500">varchar</span> <span class="dbml-kw text-[#1D4ED8]">[unique]</span>
+}
+
+<span class="dbml-kw font-semibold text-[#1D4ED8]">Table</span> orders {
+  id <span class="text-zinc-500">int</span> <span class="dbml-kw text-[#1D4ED8]">[pk, increment]</span>
+  user_id <span class="text-zinc-500">int</span> <span class="dbml-kw text-[#1D4ED8]">[not null]</span>
+}
+
+<span class="dbml-kw font-semibold text-[#1D4ED8]">Ref:</span> orders.user_id <span class="dbml-kw font-bold text-[#1D4ED8]">&gt;</span> users.id</code></pre>
+              </div>
+            </div>
+
+            <div
+              id="preview-canvas"
+              class="sm:col-span-6 relative min-h-[218px] p-4 flex flex-col justify-between bg-zinc-50 transition-colors"
+              style="background-image: radial-gradient(#D4D4D8 1px, transparent 1px); background-size: 14px 14px;"
+            >
+              <div class="flex justify-start">
+                <div id="card-users" class="w-44 rounded-lg border border-zinc-300 bg-white overflow-hidden transition-colors">
+                  <div id="card-users-header" class="h-7 px-2.5 bg-zinc-950 text-white flex items-center justify-between text-[11px] font-bold">
+                    <span class="flex items-center gap-1.5">
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <line x1="3" y1="9" x2="21" y2="9" />
+                      </svg>
+                      users
+                    </span>
+                    <span class="px-1 rounded text-[9px] font-mono bg-white/15">2</span>
+                  </div>
+                  <div class="divide-y divide-zinc-200 text-[10.5px] font-mono">
+                    <div class="h-6 px-2.5 flex items-center justify-between">
+                      <span class="card-col-name text-zinc-950">id</span>
+                      <span class="flex items-center gap-1">
+                        <span class="text-zinc-500 text-[9.5px]">int</span>
+                        <span class="badge-pk px-1 py-0.2 rounded bg-zinc-950 text-white text-[8.5px] font-bold">PK</span>
+                      </span>
+                    </div>
+                    <div class="h-6 px-2.5 flex items-center justify-between">
+                      <span class="card-col-name text-zinc-950">email</span>
+                      <span class="text-zinc-500 text-[9.5px]">varchar</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="relative h-8 my-0.5 flex items-center justify-center">
+                <svg class="w-full h-8 overflow-visible" viewBox="0 0 220 32">
+                  <path
+                    id="rel-curve"
+                    d="M 76 2 C 76 16, 144 16, 144 30"
+                    fill="none"
+                    stroke="#09090B"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                  />
+                  <circle id="rel-dot-start" cx="76" cy="2" r="3" fill="#09090B" />
+                  <circle id="rel-dot-end" cx="144" cy="30" r="3" fill="#FFFFFF" stroke="#09090B" stroke-width="1.5" />
+                  <text id="rel-label-1" x="64" y="12" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#09090B">1</text>
+                  <text id="rel-label-many" x="150" y="27" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#09090B">*</text>
+                </svg>
+              </div>
+
+              <div class="flex justify-end">
+                <div id="card-orders" class="w-44 rounded-lg border border-zinc-300 bg-white overflow-hidden transition-colors">
+                  <div id="card-orders-header" class="h-7 px-2.5 bg-zinc-950 text-white flex items-center justify-between text-[11px] font-bold">
+                    <span class="flex items-center gap-1.5">
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <line x1="3" y1="9" x2="21" y2="9" />
+                      </svg>
+                      orders
+                    </span>
+                    <span class="px-1 rounded text-[9px] font-mono bg-white/15">2</span>
+                  </div>
+                  <div class="divide-y divide-zinc-200 text-[10.5px] font-mono">
+                    <div class="h-6 px-2.5 flex items-center justify-between">
+                      <span class="card-col-name text-zinc-950">id</span>
+                      <span class="flex items-center gap-1">
+                        <span class="text-zinc-500 text-[9.5px]">int</span>
+                        <span class="badge-pk px-1 py-0.2 rounded bg-zinc-950 text-white text-[8.5px] font-bold">PK</span>
+                      </span>
+                    </div>
+                    <div class="h-6 px-2.5 flex items-center justify-between">
+                      <span class="card-col-name text-zinc-950">user_id</span>
+                      <span class="flex items-center gap-1">
+                        <span class="text-zinc-500 text-[9.5px]">int</span>
+                        <span class="badge-fk px-1 py-0.2 rounded bg-zinc-100 text-zinc-950 text-[8.5px] font-bold">FK</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="p-4 rounded-xl border border-zinc-200 bg-white">
+        <div class="w-8 h-8 rounded-lg bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-950 mb-3">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+        </div>
+        <h2 class="text-sm font-semibold text-zinc-950">DBML Code Editor</h2>
+        <p class="mt-1 text-xs leading-relaxed text-zinc-600">
+          Syntax-highlighted Sora editor with adaptive contrast and a quick symbol accessory bar for fast mobile typing.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-xl border border-zinc-200 bg-white">
+        <div class="w-8 h-8 rounded-lg bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-950 mb-3">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            <path d="M10 6.5h2a2 2 0 0 1 2 2v7" />
+          </svg>
+        </div>
+        <h2 class="text-sm font-semibold text-zinc-950">Interactive ERD</h2>
+        <p class="mt-1 text-xs leading-relaxed text-zinc-600">
+          Pinch-to-zoom, drag table cards freely, auto-layout entities in one tap, and export crisp high-res PNG diagrams.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-xl border border-zinc-200 bg-white">
+        <div class="w-8 h-8 rounded-lg bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-950 mb-3">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3" />
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+          </svg>
+        </div>
+        <h2 class="text-sm font-semibold text-zinc-950">Multi-Dialect SQL</h2>
+        <p class="mt-1 text-xs leading-relaxed text-zinc-600">
+          Compile clean DBML definitions into production-ready SQLite, MySQL, and PostgreSQL DDL scripts locally.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-zinc-200 mt-6">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+      <span>Relacat — DBML Schema Studio for Android</span>
+      <a
+        href="https://github.com/frmnxhken"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-mono text-zinc-600 hover:text-zinc-950 transition-colors"
+      >
+        Built with ❤ 2026
+      </a>
+    </div>
+  </footer>
+
+  <dialog id="caution" aria-labelledby="caution-title" class="w-[calc(100%-2rem)] max-w-sm rounded-xl border border-zinc-200 bg-white p-5 backdrop:bg-black/50">
+    <h2 id="caution-title" class="text-sm font-semibold text-zinc-950">Before you install</h2>
+    <p class="mt-1 text-xs text-zinc-600">This APK is distributed outside Google Play.</p>
+    <ol class="mt-3 pl-4 list-decimal space-y-2 text-xs leading-relaxed text-zinc-600">
+      <li>Only install the file downloaded from this page or the official Relacat GitHub.</li>
+      <li>If Android asks, allow <b>Install unknown apps</b> for your browser or file manager.</li>
+      <li>After installing, turn the unknown apps permission off again.</li>
+    </ol>
+    <p class="mt-3 text-xs text-zinc-500">Download not starting? <a id="manual" href="https://github.com/frmnxhken/Relacat/releases/download/apk/Relacat_V1.0.0.apk" class="underline">Get it here</a>.</p>
+    <form method="dialog" class="mt-4">
+      <button class="w-full h-10 rounded-lg bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800">Got it</button>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const all = (selector) => document.querySelectorAll(selector);
+      let isDark = false;
+      let isRef = false;
+
+      const themes = [
+        ['#preview-shell', 'border-zinc-200 bg-white', 'border-zinc-800 bg-zinc-950'],
+        ['#preview-topbar', 'border-zinc-200 bg-white', 'border-zinc-800 bg-zinc-950'],
+        ['#preview-title', 'text-zinc-950', 'text-zinc-50'],
+        ['#preview-editor', 'border-zinc-200 bg-white text-zinc-900', 'border-zinc-800 bg-zinc-950 text-zinc-100'],
+        ['#preview-linenums', 'text-zinc-400 border-zinc-200', 'text-zinc-600 border-zinc-800'],
+        ['#preview-canvas', 'bg-zinc-50', 'bg-zinc-950'],
+        ['#card-users, #card-orders', 'border-zinc-300 bg-white', 'border-zinc-700 bg-zinc-900'],
+        ['#card-users-header, #card-orders-header', 'bg-zinc-950 text-white', 'bg-zinc-50 text-zinc-950'],
+        ['.card-col-name', 'text-zinc-950', 'text-zinc-100'],
+        ['.badge-pk', 'bg-zinc-950 text-white', 'bg-zinc-50 text-zinc-950'],
+        ['.badge-fk', 'bg-zinc-100 text-zinc-950', 'bg-zinc-800 text-zinc-100'],
+        ['#btn-toggle-rel', 'border-zinc-200 bg-zinc-100 text-zinc-800 hover:bg-zinc-200', 'border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800'],
+        ['#btn-toggle-theme', 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100', 'border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800'],
+      ];
+
+      function render() {
+        themes.forEach(([selector, light, dark]) => {
+          all(selector).forEach((el) => {
+            el.classList.remove(...(isDark ? light : dark).split(' '));
+            el.classList.add(...(isDark ? dark : light).split(' '));
+          });
+        });
+
+        const blue = isDark ? '#60A5FA' : '#1D4ED8';
+        const base = isDark ? '#FAFAFA' : '#09090B';
+        const stroke = isRef ? blue : base;
+
+        all('.dbml-kw').forEach((el) => (el.style.color = blue));
+        $('rel-curve').setAttribute('stroke', stroke);
+        $('rel-curve').setAttribute('stroke-width', isRef ? '2.25' : '1.75');
+        $('rel-dot-end').setAttribute('stroke', stroke);
+        $('rel-dot-end').setAttribute('fill', isDark ? '#18181B' : '#FFFFFF');
+        ['rel-dot-start', 'rel-label-1', 'rel-label-many'].forEach((id) => $(id).setAttribute('fill', stroke));
+
+        $('preview-canvas').style.backgroundImage = `radial-gradient(${isDark ? '#27272A' : '#D4D4D8'} 1px, transparent 1px)`;
+        $('btn-toggle-theme').textContent = isDark ? 'Light' : 'Dark';
+        $('btn-toggle-rel').style.color = $('btn-toggle-rel').style.borderColor = isRef ? blue : '';
+      }
+
+      $('btn-toggle-theme').addEventListener('click', () => {
+        isDark = !isDark;
+        render();
+      });
+
+      ['btn-toggle-rel', 'card-users', 'card-orders'].forEach((id) => {
+        $(id).addEventListener('click', () => {
+          isRef = !isRef;
+          render();
+        });
+      });
+
+      all('[data-download]').forEach((el) => el.addEventListener('click', () => $('caution').showModal()));
+    })();
+  </script>
+</body>
+</html>
